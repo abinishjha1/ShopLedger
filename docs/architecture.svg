@@ -1,0 +1,294 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="3210" viewBox="0 0 1200 3210" role="img" aria-labelledby="title description">
+  <title id="title">ShopLedger architecture</title>
+  <desc id="description">Browser, Express server, four API routers, ten library modules, configuration, JSON storage, six steps for placing an order, and detailed panels on routes, pricing, invoices, inventory, credit and storage. The invoice ticket module is highlighted.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#4d6b7f"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 14px system-ui, sans-serif; fill: #243d4c; }
+    .title { font-size: 34px; font-weight: 750; fill: #142e3d; }
+    .heading { font-size: 20px; font-weight: 700; fill: #142e3d; }
+    .file { font-weight: 700; fill: #142e3d; }
+    .note { fill: #486272; }
+    .card { fill: #fff; stroke: #c5d5df; }
+    .arrow { fill: none; stroke: #4d6b7f; stroke-width: 1.6; marker-end: url(#arrow); }
+    .ticket { fill: #fff1dd; stroke: #bb7427; }
+    .ticket-text { fill: #713b08; }
+    .badge { fill: #176759; }
+    .step { fill: #fff; font-weight: 700; text-anchor: middle; }
+  </style>
+
+  <rect width="1200" height="3210" fill="#eff5f8"/>
+  <text class="title" x="32" y="54">ShopLedger architecture</text>
+  <rect class="ticket" x="920" y="34" width="20" height="20" rx="4"/>
+  <text x="950" y="49">Invoice ticket module</text>
+
+  <rect class="card" x="32" y="80" width="270" height="91" rx="10"/>
+  <text class="heading" x="48" y="110">Browser UI · public/</text>
+  <text x="48" y="135">index.html · js/app.js</text>
+  <text class="note" x="48" y="156">Checkout, inventory, Khata and reports</text>
+
+  <path class="arrow" d="M302 125H332"/>
+  <rect class="card" x="332" y="80" width="408" height="91" rx="10"/>
+  <text class="heading" x="348" y="110">server.js · Express</text>
+  <text x="348" y="135">Serves public/ and mounts all four routers at /api</text>
+  <text class="note" x="348" y="156">GET /orders/:id/invoice → invoice.render</text>
+
+  <path class="arrow" d="M766 125H740"/>
+  <rect class="card" x="766" y="80" width="402" height="91" rx="10"/>
+  <text class="heading" x="782" y="110">config.js</text>
+  <text x="782" y="135">Shop details, GST slabs, coupons and inventory defaults</text>
+  <text class="note" x="782" y="156">Used by the server, API and business logic</text>
+
+  <path class="arrow" d="M536 171V185H167V201"/>
+  <rect class="card" x="32" y="201" width="270" height="309" rx="10"/>
+  <text class="heading" x="48" y="232">API routers · routes/</text>
+  <text class="file" x="48" y="267">products.js</text>
+  <text x="48" y="287">Product catalog and active coupons</text>
+  <text class="file" x="48" y="324">orders.js</text>
+  <text x="48" y="344">Place, list, view and cancel orders</text>
+  <text class="file" x="48" y="381">customers.js</text>
+  <text x="48" y="401">Customer accounts and settlements</text>
+  <text class="file" x="48" y="438">reports.js</text>
+  <text x="48" y="458">Dashboard, GST reconciliation,</text>
+  <text x="48" y="478">pricing preview and export</text>
+
+  <path class="arrow" d="M302 352H332"/>
+  <rect class="card" x="332" y="201" width="542" height="309" rx="10"/>
+  <text class="heading" x="348" y="232">Application logic · lib/</text>
+  <g>
+    <text class="file" x="348" y="267">inventory.js</text>
+    <text x="348" y="286">Stock checks and adjustments</text>
+    <text class="file" x="348" y="315">pricing.js</text>
+    <text x="348" y="334">Checkout totals</text>
+    <text class="file" x="348" y="363">coupons.js</text>
+    <text x="348" y="382">Promotion rules and discounts</text>
+    <text class="file" x="348" y="411">tax.js</text>
+    <text x="348" y="430">HSN rate lookup and GST split</text>
+    <text class="file" x="348" y="459">orders.js</text>
+    <text x="348" y="478">Order records and cancellations</text>
+  </g>
+  <g>
+    <text class="file" x="610" y="267">ledger.js</text>
+    <text x="610" y="286">Khata charges and settlements</text>
+    <text class="file" x="610" y="315">dates.js</text>
+    <text x="610" y="334">Date keys and fiscal years</text>
+    <text class="file" x="610" y="363">reports.js</text>
+    <text x="610" y="382">Dashboard and GST reconciliation</text>
+    <text class="file" x="610" y="411">store.js</text>
+    <text x="610" y="430">JSON read, write and audit log</text>
+    <rect class="ticket" x="599" y="440" width="258" height="55" rx="7"/>
+    <text class="file ticket-text" x="610" y="462">invoice.js</text>
+    <text class="ticket-text" x="610" y="482">Recomputes figures and renders HTML</text>
+  </g>
+
+  <path class="arrow" d="M874 414H904"/>
+  <rect class="card" x="904" y="201" width="264" height="309" rx="10"/>
+  <text class="heading" x="920" y="232">data/db.json</text>
+  <text x="920" y="267">Products and stock</text>
+  <text x="920" y="292">Orders and saved totals</text>
+  <text x="920" y="317">Customers and settlements</text>
+  <text x="920" y="342">Audit entries and ID counters</text>
+  <text class="note" x="920" y="418">Read and written by store.js</text>
+
+  <rect class="card" x="32" y="530" width="1136" height="238" rx="10"/>
+  <text class="heading" x="48" y="561">Placing an order</text>
+  <g>
+    <circle class="badge" cx="62" cy="592" r="13"/><text class="step" x="62" y="597">1</text>
+    <text x="86" y="597">The browser sends POST /api/orders. Express dispatches it to routes/orders.js.</text>
+
+    <circle class="badge" cx="62" cy="623" r="13"/><text class="step" x="62" y="628">2</text>
+    <text x="86" y="628">store.read loads data/db.json. inventory.find and inventory.check resolve products and verify stock.</text>
+
+    <circle class="badge" cx="62" cy="654" r="13"/><text class="step" x="62" y="659">3</text>
+    <text x="86" y="659">coupons.validate checks a supplied code. pricing.computeTotals applies the discount, then GST via tax.getRateForItem.</text>
+
+    <circle class="badge" cx="62" cy="685" r="13"/><text class="step" x="62" y="690">4</text>
+    <text x="86" y="690">For Khata, ledger.chargeOrderToKhata checks the credit limit and adds the order total to the account.</text>
+
+    <circle class="badge" cx="62" cy="716" r="13"/><text class="step" x="62" y="721">5</text>
+    <text x="86" y="721">inventory.reserve deducts stock. orders.add records the order and totals. store.appendAudit logs ORDER_CREATED.</text>
+
+    <circle class="badge" cx="62" cy="747" r="13"/><text class="step" x="62" y="752">6</text>
+    <text x="86" y="752">store.write saves the updated database. The API returns HTTP 201 with the saved order.</text>
+  </g>
+  <!-- Detailed architecture -->
+  <text class="heading" x="32" y="824">Browser and HTTP routes</text>
+  <text class="note" x="32" y="849">The browser uses JSON for the API and opens the printable invoice as a separate HTML page.</text>
+  <rect class="card" x="32" y="869" width="557" height="531" rx="10"/>
+    <text class="heading" x="50" y="899">Browser · public/</text>
+    <text class="file" x="50" y="927">index.html + css/style.css</text>
+    <text x="50" y="948">The page has tabs for the dashboard, point of sale, order register,</text>
+    <text x="50" y="967">Khata, inventory and GST reconciliation.</text>
+    <text class="file" x="50" y="998">js/app.js · browser state</text>
+    <text x="50" y="1019">allProducts stores the catalog, cartQuantities maps product IDs to</text>
+    <text x="50" y="1038">quantities, activeCategory tracks the catalog filter, and customersList</text>
+    <text x="50" y="1057">holds customer records.</text>
+    <text class="file" x="50" y="1088">POS · loadProducts → renderCatalogTable → updateCartPreview</text>
+    <text x="50" y="1109">getSelectedCartItems collects the cart. The preview request sends item</text>
+    <text x="50" y="1128">IDs, quantities and a coupon. Order submission also sends payment and</text>
+    <text x="50" y="1147">customer information.</text>
+    <text class="file" x="50" y="1178">Order register · loadOrders</text>
+    <text x="50" y="1199">Sends status, search and date filters. Rows link to the printable invoice</text>
+    <text x="50" y="1218">and can send a cancellation request.</text>
+    <text class="file" x="50" y="1249">Khata and inventory</text>
+    <text x="50" y="1270">loadCustomersDropdown fetches customer balances and recent settlements.</text>
+    <text x="50" y="1289">renderKhataTable shows those records. renderInventoryAuditTable uses the</text>
+    <text x="50" y="1308">loaded product data.</text>
+    <text class="file" x="50" y="1339">Reports · loadDashboardSummary / loadGstReconciliation</text>
+    <text x="50" y="1360">Loads dashboard totals and audit entries, and displays reconciliation</text>
+    <text x="50" y="1379">rows with links to individual invoices.</text>
+  <rect class="card" x="611" y="869" width="557" height="654" rx="10"/>
+    <text class="heading" x="629" y="899">Express · server.js and routes/</text>
+    <text class="file" x="629" y="927">Server startup and middleware</text>
+    <text x="629" y="948">bodyParser.json parses JSON and express.static serves public/. The server</text>
+    <text x="629" y="967">listens on PORT or 3000 when server.js is run directly.</text>
+    <text class="file" x="629" y="998">products.js · GET /api/products · GET /api/coupons</text>
+    <text x="629" y="1019">The catalog response adds sellable stock and GST percentage. It can</text>
+    <text x="629" y="1038">filter by category or search name, SKU and HSN. The coupon endpoint lists</text>
+    <text x="629" y="1057">active promotions.</text>
+    <text class="file" x="629" y="1088">orders.js · GET /api/orders · GET /api/orders/:id</text>
+    <text x="629" y="1109">orders.list filters the register. orders.get looks up a single order and</text>
+    <text x="629" y="1128">returns 404 if absent.</text>
+    <text class="file" x="629" y="1159">orders.js · POST /api/orders · POST /api/orders/:id/cancel</text>
+    <text x="629" y="1180">Creates an order or cancels an existing one. Successful writes append</text>
+    <text x="629" y="1199">ORDER_CREATED or ORDER_CANCELLED.</text>
+    <text class="file" x="629" y="1230">customers.js · GET /api/customers · POST /api/customers/:id/settle</text>
+    <text x="629" y="1251">Lists balances and up to 25 settlements. A successful settlement updates</text>
+    <text x="629" y="1270">the ledger, writes KHATA_SETTLEMENT and returns 201.</text>
+    <text class="file" x="629" y="1301">reports.js · GET /api/reports/dashboard</text>
+    <text x="629" y="1322">Returns shop details, dashboard figures and the 12 most recent audit</text>
+    <text x="629" y="1341">entries.</text>
+    <text class="file" x="629" y="1372">GET /api/reports/gst-reconciliation · POST /api/pricing/preview</text>
+    <text x="629" y="1393">Returns invoice comparisons or a cart estimate with coupon status.</text>
+    <text x="629" y="1412">Preview prices found products with positive quantities and drops an</text>
+    <text x="629" y="1431">invalid coupon from the estimate.</text>
+    <text class="file" x="629" y="1462">GET /api/admin/export · GET /orders/:id/invoice</text>
+    <text x="629" y="1483">Export returns the stored JSON after a configured key check. The invoice</text>
+    <text x="629" y="1502">route reads a saved order and returns printable HTML or 404.</text>
+  <text class="heading" x="32" y="1569">Pricing, GST and invoices</text>
+  <text class="note" x="32" y="1594">Checkout and preview share pricing.js. Printing and reconciliation share invoice.js.</text>
+  <rect class="card" x="32" y="1614" width="557" height="550" rx="10"/>
+    <text class="heading" x="50" y="1644">Checkout and cart preview</text>
+    <text class="file" x="50" y="1672">routes/orders.js → inventory.find → inventory.check</text>
+    <text x="50" y="1693">Uses catalog price and HSN. Quantities are parsed as integers and invalid</text>
+    <text x="50" y="1712">or sub-one values default to one. Empty carts and unknown products return</text>
+    <text x="50" y="1731">400. Stock conflicts return 409.</text>
+    <text class="file" x="50" y="1762">coupons.normalizeCode → coupons.validate</text>
+    <text x="50" y="1783">Trims and uppercases codes and checks that the coupon exists, is active</text>
+    <text x="50" y="1802">and meets the minimum subtotal. Checkout returns 400 for an invalid</text>
+    <text x="50" y="1821">supplied coupon.</text>
+    <text class="file" x="50" y="1852">coupons.calculateDiscount</text>
+    <text x="50" y="1873">Uses the pre-tax subtotal. Percentage discounts respect a configured cap.</text>
+    <text x="50" y="1892">Flat and percentage discounts are bounded by the subtotal.</text>
+    <text class="file" x="50" y="1923">pricing.computeTotals → tax.getRateForItem</text>
+    <text x="50" y="1944">Rounds line gross, allocates discount proportionally, rounds each taxable</text>
+    <text x="50" y="1963">line and calculates GST on that discounted value.</text>
+    <text class="file" x="50" y="1994">tax.js → config.js</text>
+    <text x="50" y="2015">Uses a numeric gstRate when one is present, otherwise an exact HSN</text>
+    <text x="50" y="2034">lookup, otherwise the 18% default. The configured HSN slabs are 5%, 12%</text>
+    <text x="50" y="2053">and 18%. New checkout lines carry HSN.</text>
+    <text class="file" x="50" y="2084">pricing.computeTotals → tax.splitCgstSgst</text>
+    <text x="50" y="2105">Sums rounded line taxes and splits GST into CGST and SGST. Order total</text>
+    <text x="50" y="2124">equals rounded subtotal minus cart discount plus accumulated GST. Preview</text>
+    <text x="50" y="2143">also returns the line breakdown.</text>
+  <rect class="card" x="611" y="1614" width="557" height="531" rx="10"/>
+    <text class="heading" x="629" y="1644">Printable invoice and reconciliation</text>
+    <text class="file" x="629" y="1672">server.js → store.read → orders.get → invoice.render</text>
+    <text x="629" y="1693">Loads the saved order and produces printable HTML with shop, customer,</text>
+    <text x="629" y="1712">payment, coupon, item and total details.</text>
+    <text class="file" x="629" y="1743">invoice.computeInvoiceFigures → config.js</text>
+    <text x="629" y="1764">Calculates GST on gross line prices using a truthy saved gstRate as a</text>
+    <text x="629" y="1783">whole percentage. New rows carry HSN but omit gstRate, so they use the</text>
+    <text x="629" y="1802">configured 18% fallback.</text>
+    <text class="file" x="629" y="1833">Invoice coupon and rounding</text>
+    <text x="629" y="1854">Applies percentage coupons to gross subtotal plus tax. Flat coupons use</text>
+    <text x="629" y="1873">their configured value. The invoice lookup skips active, minimum-subtotal</text>
+    <text x="629" y="1892">and cap checks. It rounds totals to two decimals.</text>
+    <text class="file" x="629" y="1923">invoice.render → reconciliation notice</text>
+    <text x="629" y="1944">Displays a warning when the calculated invoice total differs from the</text>
+    <text x="629" y="1963">saved order total by at least one paisa.</text>
+    <text class="file" x="629" y="1994">reports.getGstReconciliation → invoice.computeInvoiceFigures</text>
+    <text x="629" y="2015">Skips cancelled orders and compares invoice tax and total with the saved</text>
+    <text x="629" y="2034">amounts. It reports mismatch count, rows and the sum of absolute total</text>
+    <text x="629" y="2053">differences for mismatches.</text>
+    <text class="file" x="629" y="2084">Example · ₹1,000 rice line, HSN 1006, SAVE10</text>
+    <text x="629" y="2105">Checkout totals ₹945 after the ₹100 discount and ₹45 GST. The printable</text>
+    <text x="629" y="2124">invoice totals ₹1,062 after ₹180 GST and a ₹118 discount.</text>
+  <text class="heading" x="32" y="2210">Orders, inventory and customer credit</text>
+  <text class="note" x="32" y="2235">Create, cancel and settle each persist their changes through store.write.</text>
+  <rect class="card" x="32" y="2255" width="557" height="427" rx="10"/>
+    <text class="heading" x="50" y="2285">Orders and stock</text>
+    <text class="file" x="50" y="2313">inventory.getSellableStock → inventory.check</text>
+    <text x="50" y="2334">Sellable units equal physical stock minus reserved units, floored at</text>
+    <text x="50" y="2353">zero. The current check rejects a quantity equal to or above sellable</text>
+    <text x="50" y="2372">stock and checks each submitted line individually.</text>
+    <text class="file" x="50" y="2403">inventory.reserve → orders.add</text>
+    <text x="50" y="2424">Subtracts quantities from physical stock. orders.add increments</text>
+    <text x="50" y="2443">nextOrderId, records a date through dates.today and stores customer,</text>
+    <text x="50" y="2462">payment, status, items, coupon and totals. Status defaults to completed.</text>
+    <text class="file" x="50" y="2493">orders.cancel → inventory.release → ledger.reverseOrderDebit</text>
+    <text x="50" y="2514">Rejects missing or already cancelled orders, then marks status and</text>
+    <text x="50" y="2533">records cancellation details. The release code uses productId and</text>
+    <text x="50" y="2552">decreases reserved units. New order lines use id and ordering decreases</text>
+    <text x="50" y="2571">physical stock.</text>
+    <text class="file" x="50" y="2602">orders.list → dates.normalizeDateKey</text>
+    <text x="50" y="2623">Filters by status, ID, customer, coupon and date range. The current</text>
+    <text x="50" y="2642">comparison and newest-first sort use DD/MM/YYYY strings, which can</text>
+    <text x="50" y="2661">misorder dates across month or year boundaries.</text>
+  <rect class="card" x="611" y="2255" width="557" height="460" rx="10"/>
+    <text class="heading" x="629" y="2285">Khata and reporting</text>
+    <text class="file" x="629" y="2313">ledger.findCustomer → ledger.chargeOrderToKhata</text>
+    <text x="629" y="2334">Requires a registered customer for Khata. Balance equals opening balance</text>
+    <text x="629" y="2353">plus billed less settled. A charge above a configured credit limit</text>
+    <text x="629" y="2372">returns 409. Success increases billed and balance.</text>
+    <text class="file" x="629" y="2403">ledger.reverseOrderDebit</text>
+    <text x="629" y="2424">Cancelling a Khata order subtracts the saved order total from</text>
+    <text x="629" y="2443">totalBilled, floors totalBilled at zero and recalculates the balance.</text>
+    <text class="file" x="629" y="2474">ledger.recordSettlement → dates.today</text>
+    <text x="629" y="2495">Checks the customer and a positive amount, updates totalSettled and</text>
+    <text x="629" y="2514">balance, increments nextSettlementId and prepends a dated settlement</text>
+    <text x="629" y="2533">record.</text>
+    <text class="file" x="629" y="2564">reports.getDashboardSummary</text>
+    <text x="629" y="2585">Aggregates saved revenue, tax and discounts across non-cancelled orders.</text>
+    <text x="629" y="2604">Also reports status counts, Khata receivables, stock summary and</text>
+    <text x="629" y="2623">reconciliation totals.</text>
+    <text class="file" x="629" y="2654">inventory.summarize</text>
+    <text x="629" y="2675">Counts SKUs, out-of-stock items and low-stock items. Reports valuation</text>
+    <text x="629" y="2694">using physical stock times catalog price.</text>
+  <text class="heading" x="32" y="2761">Configuration and persistence</text>
+  <text class="note" x="32" y="2786">Routes load a JSON snapshot through store.read and save mutations through store.write.</text>
+  <rect class="card" x="32" y="2806" width="557" height="370" rx="10"/>
+    <text class="heading" x="50" y="2836">Storage and configuration</text>
+    <text class="file" x="50" y="2864">lib/store.js · read / write</text>
+    <text x="50" y="2885">Reads and parses data/db.json synchronously. ensureStructure fills</text>
+    <text x="50" y="2904">missing collections and counters. write serializes and overwrites the</text>
+    <text x="50" y="2923">full file synchronously.</text>
+    <text class="file" x="50" y="2954">lib/store.js · appendAudit</text>
+    <text x="50" y="2975">Prepends an ISO timestamp, action and details. Retains the newest 100</text>
+    <text x="50" y="2994">entries.</text>
+    <text class="file" x="50" y="3025">lib/dates.js</text>
+    <text x="50" y="3046">today generates local DD/MM/YYYY dates. normalizeDateKey converts</text>
+    <text x="50" y="3065">ISO-style picker values. getFiscalYear uses an April boundary.</text>
+    <text class="file" x="50" y="3096">config.js</text>
+    <text x="50" y="3117">Defines shop identity, port, export key, inventory defaults, HSN-to-GST</text>
+    <text x="50" y="3136">mappings and coupon settings. Coupon fields include type, value, minimum,</text>
+    <text x="50" y="3155">cap and active status.</text>
+  <rect class="card" x="611" y="2806" width="557" height="351" rx="10"/>
+    <text class="heading" x="629" y="2836">data/db.json · persisted records</text>
+    <text class="file" x="629" y="2864">products[]</text>
+    <text x="629" y="2885">id, sku, name, category, unit, hsn, price, stock, reserved, reorderLevel.</text>
+    <text class="file" x="629" y="2916">orders[] and items[]</text>
+    <text x="629" y="2937">Order fields include id, date, customer, customerId, paymentMode, status,</text>
+    <text x="629" y="2956">coupon, subtotal, discount, tax and total. Lines persist id, sku, name,</text>
+    <text x="629" y="2975">hsn, price and qty. Cancellation adds cancelledAt and cancelReason.</text>
+    <text class="file" x="629" y="3006">customers[] and settlements[]</text>
+    <text x="629" y="3027">Customer fields include credit limit, opening balance, billed, settled</text>
+    <text x="629" y="3046">and balance alongside identity fields. Settlements store ID, customer ID</text>
+    <text x="629" y="3065">and name, date, amount, mode and note.</text>
+    <text class="file" x="629" y="3096">auditLog[] and counters</text>
+    <text x="629" y="3117">Audit entries have ts, action and details. nextOrderId and</text>
+    <text x="629" y="3136">nextSettlementId assign IDs when new records are added.</text>
+</svg>
